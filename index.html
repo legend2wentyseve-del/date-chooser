@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>안녕 이쁜이</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=6" />
+</head>
+<body>
+  <div class="bg-gradient" aria-hidden="true"></div>
+
+  <main class="app" id="app">
+    <!-- Step 0: Welcome -->
+    <section class="step step--active" data-step="welcome" id="step-welcome">
+      <div class="welcome-card">
+        <div class="heart-scene" aria-hidden="false">
+          <div
+            class="heart-3d"
+            id="heart-3d"
+            tabindex="0"
+            role="button"
+            aria-label="3D 하트 — 드래그해서 돌리고, 톡 눌러서 팡!"
+          ></div>
+        </div>
+        <h1 class="welcome-title" id="plan-title">안녕 이쁜이</h1>
+        <p class="welcome-subtitle" id="plan-subtitle">
+          데이트 코스에 몇개 준비해 봤엉.
+        </p>
+        <button type="button" class="btn btn--primary" id="btn-start">
+          시작하기
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Step 1..N: Timepoint picks (rendered by JS) -->
+    <section class="step" data-step="pick" id="step-pick" hidden>
+      <header class="step-header">
+        <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-bar__fill" id="progress-fill"></div>
+        </div>
+        <p class="step-label" id="step-label">코스 선택</p>
+        <h2 class="step-title" id="step-prompt">어디부터 갈까?</h2>
+        <p class="step-hint">카드를 톡 눌러 골라줘. 제출 전엔 언제든 바꿀 수 있어!</p>
+      </header>
+
+      <div class="location-grid" id="location-grid" role="radiogroup" aria-labelledby="step-prompt"></div>
+
+      <footer class="step-footer">
+        <button type="button" class="btn btn--ghost" id="btn-back">← 이전</button>
+        <button type="button" class="btn btn--primary" id="btn-next" disabled>
+          다음으로
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </button>
+      </footer>
+    </section>
+
+    <!-- Final: Summary -->
+    <section class="step" data-step="summary" id="step-summary" hidden>
+      <header class="step-header step-header--center">
+        <div class="summary-icon" aria-hidden="true">✨</div>
+        <h2 class="step-title">우리 데이트 코스 완성!</h2>
+      </header>
+
+      <div class="summary-list" id="summary-list"></div>
+
+      <footer class="step-footer step-footer--center">
+        <button type="button" class="btn btn--ghost" id="btn-edit">← 다시 고르기</button>
+        <button type="button" class="btn btn--primary" id="btn-submit">
+          이 코스로 보낼래
+          <span class="btn-arrow" aria-hidden="true">♥</span>
+        </button>
+      </footer>
+
+      <div class="submitted-banner" id="submitted-banner" hidden>
+        <p>선택 저장 완료! 곧 보자 💜</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/vendor/three.min.js"></script>
+  <script src="js/locations.js?v=12"></script>
+  <script src="js/heart.js?v=52"></script>
+  <script src="js/app.js?v=12"></script>
+</body>
+</html>

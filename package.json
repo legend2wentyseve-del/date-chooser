@@ -1,0 +1,10 @@
+{
+  "name": "date-planner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A date location picker for your special someone",
+  "scripts": {
+    "start": "python -m http.server 3000",
+    "dev": "python -m http.server 3000"
+  }
+}
